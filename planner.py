@@ -61,6 +61,10 @@ class planner:
 
         #going back to the cartesian coords. 
         Path = []
+        if paths is None:
+            print(f"A* found no path. start={startPose}, goal={endPose}")
+            return None
+
         for p in paths:
             position = self.m_utilites.cell_2_position(p)
             Path.append(position)

@@ -28,16 +28,22 @@ rawSensors=0; kalmanFilter=1
 
 odom_qos=QoSProfile(reliability=2, durability=2, history=1, depth=10)
 
+RAW_HEADERS=["x", "y", "theta", "stamp"]
+KF_HEADERS=["imu_ax", "imu_ay", "kf_ax", "kf_ay", "kf_vx", "kf_w",
+            "kf_x", "kf_y", "stamp", "odom_x", "odom_y"]
+
 
 class localization(Node):
     
-    def __init__(self, type, loggerName="robotPose.csv", loggerHeaders=["imu_ax", "imu_ay", "kf_ax", "kf_ay","kf_vx","kf_w","kf_x", "kf_y","stamp"]):
+    def __init__(self, type, loggerName="robotPose.csv", loggerHeaders=None):
 
         super().__init__("localizer")
-        
-        
+
+        if loggerHeaders is None:
+            loggerHeaders = RAW_HEADERS if type==rawSensors else KF_HEADERS
+
         self.loc_logger=Logger( loggerName , loggerHeaders)
-        self.pose=None
+        self.pose=None 
         
         if type==rawSensors:
             self.initRawSensors();
@@ -82,6 +88,7 @@ class localization(Node):
             self.kf=kalman_filter(P,Q,R, x)
             
             self.kalmanInitialized = True
+            self.timelast=time.time()
 
         
         dt = time.time() - self.timelast
@@ -104,13 +111,24 @@ class localization(Node):
                             normalize_angle(xhat[2]),
                             odom_msg.header.stamp])
         
+        w, v, vdot = xhat[3], xhat[4], xhat[5]   # assumed order, check kalman_filter.py
+
+        self.loc_logger.log_values([
+            imu_msg.linear_acceleration.x,
+            imu_msg.linear_acceleration.y,
+            vdot, v*w, v, w,
+            self.pose[0], self.pose[1],
+            Time.from_msg(odom_msg.header.stamp).nanoseconds,
+            odom_msg.pose.pose.position.x + ODOM_OFFSET[0],   
+            odom_msg.pose.pose.position.y + ODOM_OFFSET[1]])  
+        
     def odom_callback(self, pose_msg):
         
         self.pose=[ pose_msg.pose.pose.position.x + ODOM_OFFSET[0],
                     pose_msg.pose.pose.position.y + ODOM_OFFSET[1],
                     euler_from_quaternion(pose_msg.pose.pose.orientation),
                     pose_msg.header.stamp]
-        #self.loc_logger.log_values([self.pose[0], self.pose[1], self.pose[2], Time.from_msg(self.pose[3]).nanoseconds])
+        self.loc_logger.log_values([self.pose[0], self.pose[1], self.pose[2], Time.from_msg(self.pose[3]).nanoseconds])
 
         
     def getPose(self):
@@ -121,7 +139,7 @@ if __name__=="__main__":
     
     init()
     
-    LOCALIZER=localization()
+    LOCALIZER=localization(rawSensors if "raw" in sys.argv else kalmanFilter)
     
     
     spin(LOCALIZER)
