@@ -97,9 +97,15 @@ ax.set_ylim(min(xs.min(), 0) - 0.5, xs.max() + 0.5)
 
 ax.set_xlabel("y [m]")
 ax.set_ylabel("x [m]")
-ax.set_title("Risk map with planned path and Kalman filter estimate")
+ax.set_title("Cost map with planned path\nand Kalman filter estimate",
+             fontsize=20, fontweight="bold", pad=15)
 ax.set_aspect("equal")
-ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=9)
+ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1),
+          fontsize=18,          # text size
+          markerscale=1.5,      # marker size in the legend
+          handlelength=3,       # length of the sample lines
+          labelspacing=1.0,     # space between entries
+          borderpad=1.0)        # space inside the box
 
 fig.savefig("costmap_overlay_color.png", dpi=200, bbox_inches="tight")
 plt.show()
