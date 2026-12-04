@@ -13,8 +13,8 @@ class mecanum_kinematics:
 
         # TODO Part 1: Complete the missing parts
         self.r=wheel_radius
-        self.lx=...
-        self.ly=...
+        self.lx=lx #From function definition
+        self.ly=ly #From function definition
         self.max_wheel_speed=max_wheel_speed
 
 
@@ -22,7 +22,44 @@ class mecanum_kinematics:
     def inverse_kinematics(self, vx, vy, w):
         # TODO Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
-        return ...
+        # u_i = 1/r_i (v_x^i + v_y^i tan(gamma_i)) = 1/r_i [1 tan(gamma_i)]g_i(theta)q_dot
+
+        # beta is equal to zero, all wheel frames aligned with {r}
+        # gamma is either -45 or 45, so we can use sign(gamma) because tan(gamma) will be -1 or 1
+        # theta is equal to zero since we are in the robot frame
+
+        lx = self.lx #wheel position from origin x
+        ly = self.ly #wheel position from origin y
+        r = self.r #wheel radius (constant for all wheels)
+
+        #Robot velocity
+        q_dot = np.array([[vx], 
+                          [vy], 
+                          [w]]) 
+
+        # Calculated the G matrix to convert velocity to wheel speed using relations from class (Modelling V)
+        G_theta = np.array([[1, -1, -lx - ly],
+                            [1, 1, lx + ly],
+                            [1, -1, lx + ly],
+                            [1, 1, -lx - ly]])
+        G_theta = (1/r)* G_theta
+
+        # Use matrix multiplication to find the total wheel speeds matrix
+        u = G_theta @ q_dot 
+
+        # Order the matrix items to match the expected output 
+        fl = u[0]
+        fr = u[1]
+        rl = u[3]
+        rr = u[2]
+
+        # Make it into a numpy array
+        wheel_angular_speeds = np.array([[fl],
+                                         [fr],
+                                         [rl],
+                                         [rr]])
+
+        return wheel_angular_speeds #return wheel speeds
 
 
     # Scale ALL the wheels by the same factor so that the fastest one respects
