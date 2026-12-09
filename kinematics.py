@@ -33,7 +33,7 @@ class mecanum_kinematics:
         
         arr_14 = np.array([1, -1]) # [1 tan(gamma_i)], gamma = -45 for wheels 1 and 4
         arr_23 = np.array([1, 1]) # [1 tan(gamma_i)], gamma = 45 for wheels 2 and 3
-        G = np.array([[arr_14 @ g1], [arr_23 @ g2], [arr_23 @ g3], [arr_14 @ g4]])
+        G = 1/self.r * np.array([[arr_14 @ g1], [arr_23 @ g2], [arr_23 @ g3], [arr_14 @ g4]])
         
         u = G @ np.array([vx, vy, w]).T
         

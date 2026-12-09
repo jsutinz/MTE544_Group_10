@@ -1,0 +1,15 @@
+Commanded Speed for both tests: (speed 0.52 m/s, 1.66 rad/s)
+
+Experiment 1:
+61 samples over 6.0 s
+  localization position error: mean 0.015 m, max 0.035 m, final 0.017 m
+  odometry     position error: mean 0.016 m, max 0.036 m, final 0.018 m
+  localization heading error : mean 0.002 rad, max 0.003 rad
+  odometry     heading error : mean 0.001 rad, max 0.002 rad
+
+Experiment 2:
+63 samples over 6.2 s
+  localization position error: mean 0.052 m, max 0.109 m, final 0.093 m
+  odometry     position error: mean 0.052 m, max 0.109 m, final 0.093 m
+  localization heading error : mean 0.014 rad, max 0.027 rad
+  odometry     heading error : mean 0.014 rad, max 0.030 rad
