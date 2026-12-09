@@ -13,8 +13,8 @@ class mecanum_kinematics:
 
         # TODO Part 1: Complete the missing parts
         self.r=wheel_radius
-        self.lx=...
-        self.ly=...
+        self.lx=lx # values defined in function parameters
+        self.ly=ly # values defined in function parameters
         self.max_wheel_speed=max_wheel_speed
 
 
@@ -22,7 +22,22 @@ class mecanum_kinematics:
     def inverse_kinematics(self, vx, vy, w):
         # TODO Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
-        return ...
+        # [w1 w2 w3 w4] = [fl fr rl rr]
+        
+        theta = 0 # theta is zero because robot global frame and theta frame are the same and therefore always aligned
+        
+        g1 = np.array([[np.cos(theta), np.sin(theta), -self.ly], [-np.sin(theta), np.cos(theta), self.lx]])
+        g2 = np.array([[np.cos(theta), np.sin(theta), self.ly], [-np.sin(theta), np.cos(theta), self.lx]])
+        g3 = np.array([[np.cos(theta), np.sin(theta), -self.ly], [-np.sin(theta), np.cos(theta), -self.lx]])
+        g4 = np.array([[np.cos(theta), np.sin(theta), self.ly], [-np.sin(theta), np.cos(theta), -self.lx]])
+        
+        arr_14 = np.array([1, -1]) # [1 tan(gamma_i)], gamma = -45 for wheels 1 and 4
+        arr_23 = np.array([1, 1]) # [1 tan(gamma_i)], gamma = 45 for wheels 2 and 3
+        G = np.array([[arr_14 @ g1], [arr_23 @ g2], [arr_23 @ g3], [arr_14 @ g4]])
+        
+        u = G @ np.array([vx, vy, w]).T
+        
+        return u
 
 
     # Scale ALL the wheels by the same factor so that the fastest one respects
