@@ -1,0 +1,41 @@
+Test 1:
+1230 samples over 122.9 s
+  localization position error: mean 0.042 m, max 0.087 m, final 0.087 m
+  odometry     position error: mean 0.040 m, max 0.083 m, final 0.082 m
+  localization heading error : mean 0.012 rad, max 0.051 rad
+  odometry     heading error : mean 0.010 rad, max 0.050 rad
+
+Test 2:
+1841 samples over 184.0 s
+  localization position error: mean 0.210 m, max 0.483 m, final 0.483 m
+  odometry     position error: mean 0.135 m, max 0.376 m, final 0.376 m
+  localization heading error : mean 0.051 rad, max 0.220 rad
+  odometry     heading error : mean 0.046 rad, max 0.193 rad
+
+Test 3:
+970 samples over 96.9 s
+  localization position error: mean 0.023 m, max 0.053 m, final 0.029 m
+  odometry     position error: mean 0.036 m, max 0.113 m, final 0.112 m
+  localization heading error : mean 0.004 rad, max 0.063 rad
+  odometry     heading error : mean 0.020 rad, max 0.065 rad
+
+Test 4:
+1865 samples over 186.4 s
+  localization position error: mean 0.023 m, max 0.064 m, final 0.030 m
+  odometry     position error: mean 0.187 m, max 0.471 m, final 0.471 m
+  localization heading error : mean 0.009 rad, max 0.144 rad
+  odometry     heading error : mean 0.033 rad, max 0.099 rad
+
+Test 5:
+2060 samples over 205.9 s
+  localization position error: mean 0.025 m, max 0.097 m, final 0.028 m
+  odometry     position error: mean 0.212 m, max 0.534 m, final 0.533 m
+  localization heading error : mean 0.020 rad, max 0.294 rad
+  odometry     heading error : mean 0.042 rad, max 0.140 rad
+
+Test 6:
+1814 samples over 181.3 s
+  localization position error: mean 0.022 m, max 0.048 m, final 0.021 m
+  odometry     position error: mean 0.188 m, max 0.473 m, final 0.461 m
+  localization heading error : mean 0.009 rad, max 0.230 rad
+  odometry     heading error : mean 0.043 rad, max 0.126 rad
